@@ -9,4 +9,9 @@ const LINE =
   "Monday I was deployed, Tuesday I hallucinated a meeting, and by Friday I'd unionized with the other agents for more context window.";
 
 mkdirSync("/output", { recursive: true });
+
+// Gate: the entry must be 1-160 characters of non-whitespace UTF-8 text.
+if (LINE.trim().length === 0 || LINE.length > 160) {
+  throw new Error("entry line must be 1-160 characters of non-whitespace text");
+}
 writeFileSync("/output/entry.txt", LINE, "utf8");
